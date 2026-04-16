@@ -1,0 +1,67 @@
+{% extends 'EV_Owner/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="premium-page-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 mx-auto">
+          <div class="premium-glass p-5 my-5 animate-fade-in">
+            <div class="section-title mb-4">
+              <h2 class="glow-text text-center">Add Station</h2>
+              <p class="text-center text-muted">Register an Electric Ox charging point</p>
+            </div>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="row">
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Station Name</label>
+                  <input type="text" class="form-control" name="station_name" id="station_name" placeholder="E.g., Sky Charge" required>
+                </div>
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Location</label>
+                  <input type="text" class="form-control" name="location" id="location" placeholder="City, State" required>
+                </div> 
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Contact Number</label>
+                  <input type="text" class="form-control" pattern="[6789][0-9]{9}" maxlength="10" name="contact_number" id="contact_number" placeholder="Mobile" required>
+                </div>
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Licence Number</label>
+                  <input type="text" class="form-control" name="licence_number" id="licence_number" placeholder="E.g., OX-12345" required>
+                </div>
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Operating Hours</label>
+                  <input type="text" class="form-control" name="operating_hours" id="operating_hours" placeholder="E.g., 24/7" required>
+                </div>
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Charging Types</label>
+                  <input type="text" class="form-control" name="charging_types" id="charging_types" placeholder="E.g., Type 2, CCS" required>
+                </div>
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Price (per unit)</label>
+                  <input type="text" class="form-control" name="price" id="price" placeholder="E.g., $0.50" required>
+                </div>
+                <div class="mb-4 col-md-6">
+                  <label class="form-label text-white-50">Waiting Area Details</label>
+                  <input type="text" class="form-control" name="waiting_area" id="waiting_area" placeholder="Lounge, Coffee Shop" required>
+                </div>
+                <div class="mb-4 col-md-12">
+                  <label class="form-label text-white-50">Station Image</label>
+                  <input type="file" class="form-control" name="image" id="image" required>
+                </div>
+              </div>
+              <div class="mt-4">
+                <button type="submit" class="btn btn-premium w-100 justify-content-center">Register Charging Station</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+</div>
+
+
+
+  {% endblock %}

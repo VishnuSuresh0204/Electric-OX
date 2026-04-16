@@ -1,0 +1,41 @@
+{% extends "common.html" %}
+{% block content %}
+
+            <div class="col-lg-6 mx-auto">
+              <div class="premium-glass p-5 my-5 animate-fade-in">
+                <div class="section-title mb-4">
+                  <h2 class="glow-text text-center">Login</h2>
+                  <p class="text-center text-muted">Welcome back to Electric Ox</p>
+                </div>
+                <form method="post" action="">
+                  {% csrf_token %}
+                  <div class="row">
+                    <div class="mb-4 col-md-12">
+                      <label class="form-label text-white-50">Email Address</label>
+                      <input type="text" class="form-control" name="email" id="email" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-4 col-md-12">
+                      <label class="form-label text-white-50">Password</label>
+                      <input type="password" class="form-control" name="password" id="password" placeholder="Enter your password">
+                    </div>
+                  </div>
+                  <div class="mt-2">
+                    <button type="submit" class="btn btn-premium w-100 justify-content-center">Login to Dashboard</button>
+                  </div>
+                  <div class="mt-4 text-center">
+                    <p class="mb-0 text-white-50">Don't have an account?</p>
+                    <div class="mt-2">
+                      <a href="/userRegister/" class="accent-glow me-3">User Register</a>
+                      <a href="/ownerRegister/" class="accent-glow">Owner Register</a>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            </div>
+            <br>
+            <br>
+            <br>
+
+      {% endblock  %}

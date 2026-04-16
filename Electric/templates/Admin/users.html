@@ -1,0 +1,42 @@
+{% extends 'Admin/common.html' %}
+{% block content %}
+{% load static %}
+<br><br><br>
+<div class="premium-page-section">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h2 class="text-white"><i class="fas fa-users me-2 text-primary"></i> Registered Customers</h2>
+            <p class="text-muted">Explore and manage user accounts in the Electric Ox network.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for i in data %}
+            <div class="col-lg-3 col-md-6 d-flex align-items-stretch">
+                <div class="premium-card">
+                    <div class="center-avatar d-flex align-items-center justify-content-center bg-dark">
+                        <i class="fas fa-user-circle fa-4x opacity-25"></i>
+                    </div>
+
+                    <h5 class="center-name">{{ i.firstName }} {{ i.lastName }}</h5>
+                    <div class="center-info">
+                        <div><i class="fas fa-envelope me-2"></i>{{ i.email }}</div>
+                        <div><i class="fas fa-map-marker-alt me-2"></i>{{ i.place }}</div>
+                        <div><i class="fas fa-phone me-2"></i>{{ i.phone }}</div>
+                    </div>
+
+                    <div class="btn-action-group">
+                        <a href="/user_details/{{ i.id }}" class="btn btn-outline-info flex-grow-1" style="border-radius: 8px; border: 1px solid rgba(0, 242, 255, 0.2); color: var(--accent-color);">Details</a>
+                        {% if i.loginId.is_active %}
+                        <a href="/block_user/{{ i.id }}" class="btn btn-block flex-grow-1">Block</a>
+                        {% else %}
+                        <a href="/unblock_user/{{ i.id }}" class="btn btn-unblock flex-grow-1">Unblock</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<br><br><br>
+{% endblock %}

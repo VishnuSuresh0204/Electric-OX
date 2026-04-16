@@ -1,0 +1,86 @@
+{% extends 'Admin/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="premium-page-section">
+    <div class="container pb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="premium-glass p-5 animate-fade-in">
+            <div class="section-title mb-5">
+                <h2 class="glow-text text-center">User Profile Details</h2>
+                <div class="text-center">
+                    <span class="badge {% if user.loginId.is_active %}bg-success{% else %}bg-danger{% endif %} px-4 py-2">
+                        {% if user.loginId.is_active %}Active Account{% else %}Blocked Account{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <label class="text-white-50 small text-uppercase">First Name</label>
+                        <p class="h5 text-white">{{ user.firstName }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <label class="text-white-50 small text-uppercase">Last Name</label>
+                        <p class="h5 text-white">{{ user.lastName }}</p>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="detail-item">
+                        <label class="text-white-50 small text-uppercase">Email Address</label>
+                        <p class="h5 text-cyan">{{ user.email }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <label class="text-white-50 small text-uppercase">Phone Number</label>
+                        <p class="h5 text-white">{{ user.phone }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <label class="text-white-50 small text-uppercase">Place</label>
+                        <p class="h5 text-white">{{ user.place }}</p>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="detail-item">
+                        <label class="text-white-50 small text-uppercase">Username (Login)</label>
+                        <p class="h5 text-white">{{ user.loginId.username }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-top border-secondary d-flex gap-3 justify-content-center">
+                <a href="/users" class="btn btn-outline-light px-4">Back to List</a>
+                {% if user.loginId.is_active %}
+                <a href="/block_user/{{ user.id }}" class="btn btn-danger px-4">Block Account</a>
+                {% else %}
+                <a href="/unblock_user/{{ user.id }}" class="btn btn-success px-4">Unblock Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-item {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease;
+    }
+    .detail-item:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.05);
+    }
+    .text-cyan {
+        color: var(--accent-color);
+    }
+</style>
+
+{% endblock %}

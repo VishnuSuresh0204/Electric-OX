@@ -1,0 +1,52 @@
+{% extends 'User/common.html' %}
+{% block content %}
+{% load static %}
+
+{% for message in messages %}
+<script>
+    alert('{{ message }}');
+</script>
+{% endfor %}
+
+<br><br><br>
+
+<div class="premium-page-section">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h1 class="glow-text display-4 mb-3">Payment History</h1>
+            <p class="text-muted h5">Review your completed transactions and leave feedback.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for i in data %}
+            {% if i.status == "paid" %}
+            <div class="col-lg-4 col-md-6">
+                <div class="premium-card">
+                    <div class="center-avatar d-flex align-items-center justify-content-center bg-dark">
+                        <i class="fas fa-file-invoice-dollar fa-3x text-success" style="opacity: 0.5;"></i>
+                    </div>
+                    
+                    <h5 class="center-name mt-3">Transaction #{{ i.id }}</h5>
+                    <div class="center-info text-start w-100">
+                        <div class="mb-2"><i class="fas fa-charging-station me-2 text-primary"></i><strong>Station:</strong> {{ i.station.station_name }}</div>
+                        <div class="mb-2"><i class="fas fa-wallet me-2 text-info"></i><strong>Amount:</strong> <span class="text-success-glow">₹{{ i.total_price }}</span></div>
+                        <div class="mb-2"><i class="fas fa-check-circle me-2 text-success"></i><strong>Status:</strong> <span class="text-success">Paid</span></div>
+                        <div class="mb-2"><i class="fas fa-calendar-check me-2 text-secondary"></i><strong>Date:</strong> {{ i.date }}</div>
+                    </div>
+
+                    <div class="btn-action-group mt-3 w-100">
+                        <a href="/give_feedback/{{ i.id }}/" class="btn btn-premium w-100">
+                            <i class="far fa-comment-dots me-2"></i>Give Feedback
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<br><br><br><br><br>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'User/common.html' %}
+{% block content %}
+{% load static %}
+<br><br><br>
+<div class="premium-page-section">
+    <div class="container">
+        <div class="col-lg-6 mx-auto">
+            <div class="premium-glass p-5 my-5 animate-fade-in">
+                <div class="section-title mb-4">
+                    <h2 class="glow-text text-center">Book a Station</h2>
+                    <p class="text-center text-muted">Reserve your charging slot at Electric Ox</p>
+                </div>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="station" class="form-label text-white-50">Select Station</label>
+                        <select name="station_id" class="form-select">
+                            {% for station in stations %}
+                                <option value="{{ station.id }}">{{ station.station_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="date" class="form-label text-white-50">Reservation Date</label>
+                        <input class="form-control" type="date" name="date" required id="date" min="">
+                    </div>
+                    <div class="row">
+                        <div class="mb-4 col-md-6">
+                            <label for="start_time" class="form-label text-white-50">Start Time</label>
+                            <input class="form-control" type="time" name="start_time" id="start_time" required>
+                        </div>
+                        <div class="mb-4 col-md-6">
+                            <label for="end_time" class="form-label text-white-50">End Time</label>
+                            <input class="form-control" type="time" name="end_time" id="end_time" required>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <button type="submit" class="btn btn-premium w-100 justify-content-center">Confirm Slot Reservation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+        document.getElementById("date").setAttribute("min", today); // Set it as the minimum date
+    });
+</script>
+
+
+{% endblock %}

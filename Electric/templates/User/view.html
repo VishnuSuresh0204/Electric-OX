@@ -1,0 +1,82 @@
+{% extends 'User/common.html' %}
+{% block content %}
+{% load static %}
+<div class="premium-page-section">
+    <div class="container">
+        <!-- Premium Search Bar -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="premium-glass p-4 animate-fade-in">
+                    <form method="GET" action="/view">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0"><i class="fas fa-map-marker-alt text-primary"></i></span>
+                            <input type="text" class="form-control bg-transparent border-0 text-white" name="location" placeholder="Find charging stations by location..." value="{{ request.GET.location }}">
+                            <button class="btn btn-premium" type="submit">Search Stations</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title text-center mb-5">
+            <h1 class="glow-text display-4 mb-3">Available Stations</h1>
+            <p class="text-muted h5">Discover and reserve premium charging spots near you.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for station in stations %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="premium-card h-100 text-start align-items-start p-0 overflow-hidden">
+                    <!-- Station Image Container -->
+                    <div class="position-relative w-100" style="height: 200px;">
+                        <img src="/static/media/{{ station.image }}" class="w-100 h-100 object-fit-cover" alt="{{ station.station_name }}">
+                        <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark-top">
+                            <span class="badge bg-success-glow text-white border-0">₹{{ station.price }}/hr</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 w-100 d-flex flex-column flex-grow-1">
+                        <h4 class="text-white mb-1">{{ station.station_name }}</h4>
+                        <p class="text-primary small mb-3"><i class="fas fa-map-pin me-2"></i>{{ station.location }}</p>
+                        
+                        <div class="station-metrics mb-4">
+                            <div class="metric-item mb-2 d-flex align-items-center">
+                                <i class="fas fa-bolt text-warning me-2" style="width: 20px;"></i>
+                                <small class="text-white-50">{{ station.charging_types }}</small>
+                            </div>
+                            <div class="metric-item mb-2 d-flex align-items-center">
+                                <i class="fas fa-clock text-info me-2" style="width: 20px;"></i>
+                                <small class="text-white-50">{{ station.operating_hours }}</small>
+                            </div>
+                            <div class="metric-item mb-2 d-flex align-items-center">
+                                <i class="fas fa-couch text-success me-2" style="width: 20px;"></i>
+                                <small class="text-white-50">{{ station.waiting_area }}</small>
+                            </div>
+                            <div class="metric-item d-flex align-items-center">
+                                <i class="fas fa-phone-alt text-secondary me-2" style="width: 20px;"></i>
+                                <small class="text-white-50">{{ station.contact_number }}</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto">
+                            <a href='/bookStation?id={{station.id}}' class="btn btn-premium w-100 justify-content-center">
+                                <i class="fas fa-calendar-alt me-2"></i>Select Station
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="premium-card p-5">
+                    <i class="fas fa-search-location fa-4x text-muted mb-3 opacity-25"></i>
+                    <h4 class="text-muted">No stations found in "{{ request.GET.location }}"</h4>
+                    <p class="text-white-50">Try searching for a different city or area.</p>
+                    <a href="/view" class="btn btn-premium mt-3">View All Stations</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

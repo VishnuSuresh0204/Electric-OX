@@ -1,0 +1,42 @@
+{% extends 'User/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="premium-page-section">
+    <div class="container">
+        <div class="col-lg-6 mx-auto">
+            <div class="premium-glass p-5 animate-fade-in">
+                <div class="section-title mb-4">
+                    <h2 class="glow-text text-center">
+                        {% if edit_mode %}Update Feedback{% else %}Give Feedback{% endif %}
+                    </h2>
+                    <p class="text-center text-muted">
+                        {% if edit_mode %}Refine your thoughts on <strong>{{ feedback.station.station_name }}</strong>{% else %}Share your experience at <strong>{{ booking.station.station_name }}</strong>{% endif %}
+                    </p>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="feedback" class="form-label text-white-50">Your Experience</label>
+                        <textarea class="form-control" id="feedback" name="feedback" rows="6" 
+                            placeholder="How was the service, charging speed, and facilities?" required>{% if edit_mode %}{{ feedback.feedback }}{% endif %}</textarea>
+                    </div>
+                    
+                    <div class="mt-4 pt-2">
+                        <button type="submit" class="btn btn-premium w-100 justify-content-center">
+                            {% if edit_mode %}Save Changes{% else %}Submit Review{% endif %}
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="{% if edit_mode %}/my_feedbacks/{% else %}/paidview/{% endif %}" class="text-white-50 small">
+                            Cancel and go back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

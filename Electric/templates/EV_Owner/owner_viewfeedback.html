@@ -1,0 +1,52 @@
+{% extends 'EV_Owner/common.html' %}
+{% block content %}
+{% load static %}
+{% for message in messages %}
+<script>
+    alert('{{ message }}');
+</script>
+{% endfor %}
+
+<br><br><br>
+
+<div class="premium-page-section">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h1 class="glow-text display-4 mb-3">Customer Feedback</h1>
+            <p class="text-muted h5">See what users are saying about your charging stations.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for i in data %}
+            <div class="col-lg-6">
+                <div class="premium-card text-start align-items-start">
+                    <div class="d-flex w-100 justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="center-avatar-mini me-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <i class="fas fa-user text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 text-white">{{ i.user.firstName }}</h5>
+                                <small class="text-muted">Customer</small>
+                            </div>
+                        </div>
+                        <span class="badge bg-dark border border-info text-info">{{ i.station.station_name }}</span>
+                    </div>
+                    
+                    <div class="feedback-content p-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25 rounded-3 w-100">
+                        <p class="mb-0 text-white-50"><i class="fas fa-quote-left me-2 opacity-25"></i>{{ i.feedback }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-comments fa-4x text-muted mb-3 opacity-25"></i>
+                <h4 class="text-muted">No feedback received yet.</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<br><br><br><br><br><br>
+
+{% endblock %}

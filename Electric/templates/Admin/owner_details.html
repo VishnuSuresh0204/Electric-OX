@@ -1,0 +1,118 @@
+{% extends 'Admin/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="premium-page-section">
+    <div class="container pb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="premium-glass p-5 animate-fade-in">
+            <div class="row align-items-center mb-5">
+                <div class="col-md-4 text-center">
+                    {% if owner.image %}
+                    <img class="img-fluid rounded-circle shadow-lg border border-3 border-primary p-1" src="{{ owner.image.url }}" alt="Owner Image" style="width: 200px; height: 200px; object-fit: cover;">
+                    {% else %}
+                    <img class="img-fluid rounded-circle shadow-lg border border-3 border-primary p-1" src="{% static 'images/default-avatar.png' %}" alt="Default Image" style="width: 200px; height: 200px; object-fit: cover;">
+                    {% endif %}
+                </div>
+                <div class="col-md-8 text-center text-md-start">
+                    <h2 class="glow-text mb-2">{{ owner.firstName }} {{ owner.lastName }}</h2>
+                    <p class="text-white-50 h5 mb-4">{{ owner.place }}</p>
+                    <span class="badge {% if owner.loginId.is_active %}bg-success{% else %}bg-danger{% endif %} px-4 py-2">
+                        {% if owner.loginId.is_active %}Active Owner{% else %}Blocked Owner{% endif %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="detail-item text-center">
+                        <label class="text-white-50 small text-uppercase d-block mb-2">Email</label>
+                        <p class="h6 text-white mb-0">{{ owner.email }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-item text-center">
+                        <label class="text-white-50 small text-uppercase d-block mb-2">Phone</label>
+                        <p class="h6 text-white mb-0">{{ owner.phone }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="detail-item text-center">
+                        <label class="text-white-50 small text-uppercase d-block mb-2">Username</label>
+                        <p class="h6 text-white mb-0">{{ owner.loginId.username }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h4 class="text-white mb-4"><i class="fas fa-charging-station me-2 text-primary"></i> Registered Stations</h4>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle custom-table">
+                        <thead>
+                            <tr>
+                                <th>Station Name</th>
+                                <th>Location</th>
+                                <th>Types</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for station in owner.station_set.all %}
+                            <tr>
+                                <td>{{ station.station_name }}</td>
+                                <td>{{ station.location }}</td>
+                                <td>{{ station.charging_types }}</td>
+                                <td>{{ station.price }}</td>
+                                <td>
+                                    <span class="badge {% if station.status == 'APPROVED' %}bg-success{% else %}bg-warning{% endif %}">
+                                        {{ station.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">No stations registered yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-top border-secondary d-flex gap-3 justify-content-center">
+                <a href="/owners" class="btn btn-outline-light px-4">Back to List</a>
+                {% if owner.loginId.is_active %}
+                <a href="/block_owner/{{ owner.id }}" class="btn btn-danger px-4">Block Account</a>
+                {% else %}
+                <a href="/unblock_owner/{{ owner.id }}" class="btn btn-success px-4">Unblock Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-item {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .custom-table {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .custom-table thead th {
+        background: rgba(255, 255, 255, 0.05);
+        border-bottom: none;
+        padding: 1rem;
+    }
+    .custom-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+</style>
+
+{% endblock %}

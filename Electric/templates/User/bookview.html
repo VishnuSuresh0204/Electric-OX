@@ -1,0 +1,83 @@
+{% extends 'User/common.html' %}
+{% block content %}
+{% load static %}
+
+{% for message in messages %}
+<script>
+    alert('{{ message }}');
+</script>
+{% endfor %}
+
+<div class="premium-page-section">
+    <div class="container">
+        <div class="section-title text-center mb-5">
+            <h1 class="glow-text display-4 mb-3">Booking History</h1>
+            <p class="text-muted h5">Manage your reservations and track your charging costs.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for i in data %}
+            <div class="col-lg-4 col-md-6">
+                <div class="premium-card h-100 d-flex flex-column text-start align-items-start">
+                    <div class="d-flex w-100 justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="center-avatar-mini me-3 bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <i class="fas fa-charging-station text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 text-white">{{ i.station.station_name }}</h5>
+                                <small class="text-muted">{{ i.date }}</small>
+                            </div>
+                        </div>
+                        {% if i.status == "paid" %}
+                        <span class="badge bg-success-glow border-0">PAID</span>
+                        {% else %}
+                        <span class="badge bg-warning-glow border-0">PENDING</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="center-info w-100 mb-4">
+                        <div class="mb-2 d-flex justify-content-between">
+                            <span class="text-white-50"><i class="far fa-clock me-2 text-info"></i>Time Slot:</span>
+                            <span class="text-white">{{ i.start_time }} - {{ i.end_time }}</span>
+                        </div>
+                        <div class="mb-2 d-flex justify-content-between">
+                            <span class="text-white-50"><i class="fas fa-wallet me-2 text-success"></i>Total Price:</span>
+                            <span class="text-success-glow fw-bold">₹{{ i.total_price }}</span>
+                        </div>
+                        <div class="mb-2 d-flex justify-content-between">
+                            <span class="text-white-50"><i class="fas fa-map-marker-alt me-2 text-primary"></i>Location:</span>
+                            <span class="text-white small">{{ i.station.location }}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto w-100">
+                        {% if i.status != "paid" %}
+                        <a href="/make_payment?station_id={{ i.station.id }}&booking_id={{ i.id }}&amount={{ i.total_price }}" 
+                           class="btn btn-premium w-100 justify-content-center">
+                            <i class="fas fa-credit-card me-2"></i>Pay Now
+                        </a>
+                        {% else %}
+                        <button class="btn btn-outline-success w-100 py-2 border-opacity-25" disabled style="cursor: default;">
+                            <i class="fas fa-check-circle me-2"></i>Mission Completed
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="premium-card p-5">
+                    <i class="fas fa-history fa-4x text-muted mb-3 opacity-25"></i>
+                    <h4 class="text-muted">No reservations found.</h4>
+                    <p class="text-white-50">Ready to charge up? Find a station now.</p>
+                    <a href="/view" class="btn btn-premium mt-3">Find Station</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<br><br><br>
+
+{% endblock %}
